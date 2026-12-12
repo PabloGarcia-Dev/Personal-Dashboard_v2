@@ -7,7 +7,8 @@ export default function useWeather(){
     const fetchWeather = async() => {
         const response = await fetch('http://localhost:3001/weather')
         const data = await response.json()
-        setWeather(data)
+        
+        if(data && data.current && data.daily) setWeather(data)
         setLastUpdated(new Date())
     }
 

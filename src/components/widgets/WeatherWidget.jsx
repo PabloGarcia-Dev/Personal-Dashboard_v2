@@ -36,7 +36,7 @@ function SolarBar({ daily }){
 }
 
 export default function WeatherWidget({lastUpdated, currentWeather, daily}){
-    if(!currentWeather) return (
+    if(!currentWeather?.current || !currentWeather?.daily) return(
         <div className="bg-gray-800 rounded-2xl p-4 flex gap-6 h-full animate-pulse">
             <div className="flex flex-col gap-3 min-w-fit justify-around">
                 <div className="h-16 w-32 bg-gray-700 rounded-xl"/>

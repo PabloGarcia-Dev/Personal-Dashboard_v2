@@ -7,6 +7,10 @@ router.get('/', async (req, res) => {
         const URLResponse = await fetch(targetURL)
         const data = await URLResponse.json()
 
+        if(!URLResponse.ok || !data.current){
+            return res.status(502).json({ error: data.reason || 'weather unavailable' })
+        }
+        
         res.json(data)
     }
     catch(error){
